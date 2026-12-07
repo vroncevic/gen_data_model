@@ -22,7 +22,7 @@ other information that should be provided before the modules are installed.
    :target: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_python_checker.yml
 
 .. |gen_data_model python package| image:: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_package.yml
+   :target: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_package_checker.yml
 
 .. |gen_data_model interface checker| image:: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/gen_data_model/actions/workflows/gen_data_model_interface_checker.yml
@@ -66,12 +66,15 @@ To install **gen_data_model** type the following
 .. code-block:: bash
 
     tar xvzf gen_data_model-x.y.z.tar.gz
-    cd gen_data_model-x.y.z
-    #python3
+    cd gen_data_model-x.y.z/
+    # python3
+    wget https://bootstrap.pypa.io/get-pip.py
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
-    python3 setup.py install_lib
-    python3 setup.py install_egg_info
-    python3 setup.py install_data
+    python3 -m build --no-isolation --wheel
+    pip3 install ./dist/gen_data_model-*-py3-none-any.whl
+    rm -f get-pip.py
 
 You can use Docker to create image/container, or You can use pip to install
 
@@ -218,7 +221,7 @@ More documentation and info at
 .. |license: apache 2.0| image:: https://img.shields.io/badge/License-Apache%202.0-blue.svg
    :target: https://opensource.org/licenses/Apache-2.0
 
-Copyright (C) 2017 - 2026 by `vroncevic.github.io/gen_data_model <https://vroncevic.github.io/gen_data_model>`_
+Copyright (C) 2017 - 2027 by `vroncevic.github.io/gen_data_model <https://vroncevic.github.io/gen_data_model>`_
 
 **gen_data_model** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

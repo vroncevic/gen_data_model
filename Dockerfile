@@ -1,4 +1,4 @@
-# Copyright 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+# Copyright 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,16 +32,13 @@ RUN DEBIAN_FRONTEND=noninteractive \
 
 RUN wget https://bootstrap.pypa.io/get-pip.py
 RUN python3 get-pip.py
-RUN python3 -m pip install --upgrade setuptools
-RUN python3 -m pip install --upgrade pip
-RUN python3 -m pip install --upgrade build
+RUN python3 -m pip install --upgrade pip setuptools packaging build
 RUN rm -f get-pip.py
 RUN mkdir /gen_data_model/
 RUN mkdir /tests/
 COPY gen_data_model /gen_data_model/
 COPY pyproject.toml /
 COPY MANIFEST.in /
-COPY setup.py /
 COPY README.md /
 COPY LICENSE /
 COPY requirements.txt /
@@ -54,6 +51,5 @@ RUN rm -rf /gen_data_model/
 RUN rm -rf dist/ tests/
 RUN rm -f pyproject.toml
 RUN rm -f MANIFEST.in
-RUN rm -f setup.py
 RUN rm -f README.md
 RUN rm -f LICENSE
