@@ -1,3 +1,59 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_data_model"
+version = "2.4.0"
+description = "Python package for generation of data model"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "setup",
+    "python",
+    "install",
+    "django",
+    "flask",
+    "sqlalchemy",
+    "pydantic",
+    "dataclass",
+    "sqlmodel",
+    "generator",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_data_model"
+Repository = "https://github.com/vroncevic/gen_data_model"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_data_model*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_data_model = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_data_model = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]
